@@ -209,6 +209,9 @@ header.vast .merk img{height:44px}
 .historie .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
 .hist-beeld{position:relative}
 .hist-beeld .schuur{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:85%;box-shadow:0 30px 70px -20px #000}
+.hist-wissel{position:relative;overflow:hidden;background:#111}
+.hist-wissel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.hist-wissel img.aan{opacity:1}
 .hist-beeld .nar{position:absolute;width:52%;right:-4%;bottom:-6%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7));animation:wiebel 5s ease-in-out infinite}
 .hist-beeld .sinds{position:absolute;left:-10px;top:30px;background:var(--oranje);color:var(--zwart);padding:14px 20px;border-radius:16px;font-family:"Bowlby One";line-height:1;transform:rotate(-6deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .hist-beeld .sinds small{display:block;font-family:Inter;font-weight:800;font-size:.7rem;letter-spacing:2px}
@@ -481,7 +484,7 @@ footer{background:#070707;padding:60px 0 30px}
 <section class="historie" id="over-ons">
   <div class="wrap">
     <div class="hist-beeld reveal">
-      <img class="schuur" src="img/v13.webp" alt="Onze verjaardagstaart-wagen van vroeger">
+      <div class="schuur hist-wissel"><img src="img/bouw.webp" alt="Bouwen in de bouwschuur" class="aan"><img src="img/v5.webp" style="object-position:14% 50%" alt="Vroeger in de bouwschuur" loading="lazy"><img src="img/v13.webp" alt="Onze taartwagen van vroeger" loading="lazy"><img src="img/v3.webp" alt="Oude wagen op straat" loading="lazy"><img src="img/v8.webp" alt="De nar op een oude wagen" loading="lazy"></div>
       <div class="sinds"><small>SINDS</small><b>1991</b></div>
       <img class="nar" src="img/mascotte.webp" alt="Mascotte">
     </div>
@@ -780,25 +783,27 @@ document.getElementById("meer-fotos").onclick = e => { grid.querySelectorAll(".v
 /* ---------- Archief ---------- */
 const ARCHIEF = [
   [["t-2009-d1","t-2009-d2"],"2009","'t Oog gegrepen"],
-  [["t-2011","t-2011-d","t-kop1"],"2010/2011","Het geluk straalt er van af in Las Vegas"],
-  [["t-2012a","t-kop3"],"2011/2012","Ontwerp 2011/2012"],
+  [["t-2011","t-2011-d"],"2010/2011","Het geluk straalt er van af in Las Vegas"],
+  [["t-2012a"],"2011/2012","Ontwerp 2011/2012"],
   [["t-2012b"],"2012","Ontwerp 2012"],
   [["t-2013"],"2013","We spelen de stralende sterren van de hemel"],
-  [["t-2017","t-kop2"],"2017","Ontwerp 2017"],
+  [["t-2017"],"2017","Ontwerp 2017"],
   [["t-scene"],"Jaar onbekend","We zette ut in scène"],
   [["t-crim"],"Jaar onbekend","'t Is geheel criminjeel"]
 ];
-const archGrid = document.getElementById("archief-grid");
-ARCHIEF.forEach(([imgs, jaar, titel]) => {
-  const src = imgs.map(n => "img/" + n + ".webp?v=3");
-  src.forEach((u, k) => {
-    const fig = document.createElement("figure");
-    if (k) fig.className = "closeup";
-    fig.innerHTML = `<img src="${u}" alt="${k ? "Close-up van" : "Tekening"} ${titel} (${jaar})" loading="lazy"><figcaption><b>${jaar}${k ? " · close-up" : ""}</b>${titel}</figcaption>`;
-    fig.onclick = () => openFoto(src, k);
-    archGrid.append(fig);
-  });
-});
+const archGrid = document.getElementById("archief-grid"), archAlle = [];
+ARCHIEF.forEach(([imgs, jaar, titel]) => imgs.forEach((n, k) => {
+  const nr = archAlle.push("img/" + n + ".webp?v=3") - 1;
+  const fig = document.createElement("figure");
+  if (k) fig.className = "closeup";
+  fig.innerHTML = `<img src="${archAlle[nr]}" alt="${k ? "Close-up van" : "Tekening"} ${titel} (${jaar})" loading="lazy"><figcaption><b>${jaar}${k ? " · close-up" : ""}</b>${titel}</figcaption>`;
+  fig.onclick = () => openFoto(archAlle, nr);
+  archGrid.append(fig);
+}));
+
+/* ---------- Geschiedenis-foto's wisselen ---------- */
+(() => { const imgs = document.querySelectorAll(".hist-wissel img"); let h = 0;
+  setInterval(() => { imgs[h].classList.remove("aan"); h = (h + 1) % imgs.length; imgs[h].classList.add("aan"); }, 4500); })();
 
 /* ---------- Contactformulier (opent mailprogramma) ---------- */
 document.getElementById("form").onsubmit = e => {
