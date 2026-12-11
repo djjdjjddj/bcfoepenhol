@@ -226,25 +226,25 @@ header.vast .merk img{height:44px}
 .logo-grid>a:hover{box-shadow:0 0 0 3px var(--oranje),0 10px 30px -6px rgba(255,122,0,.6)}
 .logo-grid a{cursor:pointer}
 .logo-grid img{width:100%;height:100%;min-height:0;object-fit:contain}
-.word-sponsor{position:relative;overflow:hidden;margin-bottom:50px;border-radius:28px;padding:48px 52px;min-height:230px;display:flex;align-items:center;color:var(--zwart);
+.word-sponsor{position:relative;overflow:hidden;margin-bottom:40px;border-radius:22px;padding:30px 40px 36px;min-height:0;display:flex;align-items:center;color:var(--zwart);
   background:radial-gradient(circle at 85% 40%,rgba(255,255,255,.28),transparent 45%),linear-gradient(120deg,#ff8a1a 0%,var(--oranje) 45%,#ff5500 100%);
   box-shadow:0 30px 60px -25px rgba(255,122,0,.65)}
 .word-sponsor::before{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background:
   linear-gradient(45deg,#000 25%,transparent 25%,transparent 75%,#000 75%) 0 0/40px 40px,
   linear-gradient(45deg,#000 25%,transparent 25%,transparent 75%,#000 75%) 20px 20px/40px 40px;
   -webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);mask-image:linear-gradient(90deg,transparent 35%,#000 100%)}
-.word-sponsor::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--groen) 0 33.3%,var(--zwart) 33.3% 66.6%,var(--rood) 66.6%)}
+.word-sponsor::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,var(--groen) 0 33.3%,var(--zwart) 33.3% 66.6%,var(--rood) 66.6%)}
 .ws-tekst{position:relative;z-index:1;max-width:620px}
-.word-sponsor .hash{display:inline-block;background:var(--zwart);color:var(--oranje);font-weight:800;letter-spacing:1px;font-size:.8rem;padding:6px 14px;border-radius:999px;margin-bottom:14px}
-.word-sponsor h3{font-size:clamp(1.8rem,4vw,3rem);color:var(--zwart)}
-.word-sponsor p{color:rgba(0,0,0,.78);margin:12px 0 24px;font-size:1.05rem;font-weight:500}
+.word-sponsor .hash{display:inline-block;background:var(--zwart);color:var(--oranje);font-weight:800;letter-spacing:1px;font-size:.8rem;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+.word-sponsor h3{font-size:clamp(1.4rem,2.6vw,2rem);color:var(--zwart)}
+.word-sponsor p{color:rgba(0,0,0,.78);margin:8px 0 18px;font-size:.98rem;font-weight:500}
 .ws-knop{background:var(--zwart);color:var(--wit);box-shadow:0 10px 25px -8px rgba(0,0,0,.6)}
 .ws-knop:hover{transform:translateY(-3px);background:#000;color:var(--oranje)}
 .ws-knop span{transition:transform .2s}
 .ws-knop:hover span{transform:translateX(4px)}
-.ws-nar{position:absolute;right:40px;top:50%;width:210px;transform:translateY(-50%) rotate(8deg);filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:ws-wiebel 4s ease-in-out infinite}
+.ws-nar{position:absolute;right:36px;top:50%;width:130px;transform:translateY(-50%) rotate(8deg);filter:drop-shadow(0 18px 30px rgba(0,0,0,.45));animation:ws-wiebel 4s ease-in-out infinite}
 @keyframes ws-wiebel{0%,100%{transform:translateY(-50%) rotate(8deg)}50%{transform:translateY(-56%) rotate(2deg)}}
-@media(max-width:800px){.word-sponsor{padding:34px 28px 44px}.ws-nar{width:120px;right:-10px;top:auto;bottom:10px;transform:rotate(10deg);opacity:.9;animation:none}.ws-tekst{padding-right:70px}}
+@media(max-width:800px){.word-sponsor{padding:26px 24px 32px}.ws-nar{width:95px;right:-10px;top:auto;bottom:10px;transform:rotate(10deg);opacity:.9;animation:none}.ws-tekst{padding-right:70px}}
 
 /* ---------- Contact ---------- */
 .contact{background:var(--zwart-2)}
@@ -473,10 +473,9 @@ footer{background:#070707;padding:60px 0 30px}
     </div>
     <div class="word-sponsor reveal">
       <div class="ws-tekst">
-        <div class="hash">#PulseOfTheFuture</div>
         <h3>Beleef de bouwervaring</h3>
         <p>Doe mee en help ons voortbestaan! Word sponsor van B.C. Foepenhol.</p>
-        <a class="btn ws-knop" href="#contact">Sponsor worden <span aria-hidden="true">→</span></a>
+        <a class="btn ws-knop" style="padding:11px 22px;font-size:.95rem" href="#contact">Sponsor worden <span aria-hidden="true">→</span></a>
       </div>
       <img class="ws-nar" src="img/mascotte.webp" alt="" aria-hidden="true">
     </div>
