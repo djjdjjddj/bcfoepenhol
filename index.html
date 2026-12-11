@@ -509,8 +509,8 @@ footer{background:#070707;padding:60px 0 30px}
       <h2 class="title">Neem <span class="o">contact</span> op</h2>
       <p class="lead">Neem contact met ons op over alles wat met ons te maken heeft. We doen ons best om zo snel mogelijk bij je terug te komen.</p>
       <div class="info-blok"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></div><div><small>E-mail</small><a href="mailto:Foepenhol1@gmail.com">Foepenhol1@gmail.com</a></div></div>
-      <div class="info-blok"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></div><div><small>Locatie bouwschuur</small><b>Oude Antwerpsepostbaan<br>Bosschenhoofd, Nederland</b></div></div>
-      <div class="kaart"><iframe loading="lazy" title="Kaart bouwschuur" src="https://maps.google.com/maps?q=Oude%20Antwerpsepostbaan%2C%20Bosschenhoofd&z=14&output=embed"></iframe></div>
+      <div class="info-blok"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></div><div><small>Locatie bouwschuur</small><b>Oude Antwerpsepostbaan<br>Bosschenhoofd, Nederland</b><br><a href="https://maps.app.goo.gl/KPxxYqtcjqSt3FFM9" target="_blank" rel="noopener" style="color:var(--oranje);font-size:.9rem">Open in Google Maps →</a></div></div>
+      <div class="kaart"><iframe loading="lazy" title="Kaart bouwschuur" src="https://maps.google.com/maps?q=51.5567888,4.5527318&z=16&output=embed"></iframe></div>
     </div>
     <form class="reveal" id="form">
       <h3>Stuur ons een bericht</h3>
@@ -658,7 +658,7 @@ if (DEEL) {
   am.insertAdjacentHTML("beforeend", `<a href="https://youtu.be/${am.dataset.yt}" target="_blank" rel="noopener" aria-label="Bekijk de aftermovie op YouTube" style="position:absolute;inset:0;z-index:6"></a>`);
   am.querySelector(".label").textContent = "Aftermovie 2025/2026 · bekijk op YouTube";
   const k = document.querySelector(".kaart");
-  k.innerHTML = `<a href="https://maps.google.com/?q=Oude%20Antwerpsepostbaan%2C%20Bosschenhoofd" target="_blank" rel="noopener" style="display:grid;place-items:center;height:100%;background:var(--zwart-3);font-weight:800;color:var(--oranje);text-decoration:none">📍 Open de bouwschuur in Google Maps</a>`;
+  k.innerHTML = `<a href="https://maps.app.goo.gl/KPxxYqtcjqSt3FFM9" target="_blank" rel="noopener" style="display:grid;place-items:center;height:100%;background:var(--zwart-3);font-weight:800;color:var(--oranje);text-decoration:none">📍 Open de bouwschuur in Google Maps</a>`;
 } else am.onclick = () => { am.classList.add("speelt"); am.innerHTML = `<div id="am-speler"></div>`; maakSpeler("am-speler", am.dataset.yt); am.onclick = null; };
 
 /* ---------- Wagens ---------- */
