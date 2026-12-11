@@ -150,6 +150,7 @@ header.vast .merk img{height:44px}
 .wagen-fotos .f2{width:58%;height:66%;right:0;bottom:0;transform:rotate(2.5deg);border:4px solid var(--oranje)}
 .wagen-fotos .f3{width:40%;height:42%;left:6%;bottom:0;transform:rotate(3deg);border:4px solid var(--groen)}
 .wagen-fotos.een .f1{width:100%;height:100%;transform:none}
+.wagen-knoppen{margin-top:12px}
 .tekening-tag{position:absolute;z-index:4;left:12px;top:12px;background:var(--zwart);color:var(--oranje);font-weight:800;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
 .wagen .jaar{font-family:"Bowlby One";font-size:clamp(3rem,7vw,5.5rem);color:transparent;-webkit-text-stroke:2px var(--oranje);line-height:1}
 .wagen h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:12px 0 16px}
@@ -601,13 +602,13 @@ footer{background:#070707;padding:60px 0 30px}
 const DEEL = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
 /* ---------- Gegevens ---------- */
 const WAGENS = [
-  {jaar:"2025/2026", thema:"We klappe d'rop", tekst:"Met onze snoepfabriek die op klappen staat.", jury:2, publiek:1, optochten:[
+  {jaar:"2025/2026", am:"N3MeMTbHMPA", thema:"We klappe d'rop", tekst:"Met onze snoepfabriek die op klappen staat.", jury:2, publiek:1, optochten:[
     {plaats:"Bosschenhoofd", jury:2, publiek:1, anderen:"1e Zandkleppers"},
     {plaats:"Rucphen", jury:2, anderen:"1e Hik · 3e Zandkleppers"}
   ], fotos:["o1.jpg","o2.webp"], yt:"Q_r0c9X8k9A"},
-  {jaar:"2024/2025", thema:"De nomaden trekken de wereld rond op een kameel z'n kont", tekst:"", jury:1, publiek:1, fotos:["o3.webp","o4.webp"], yt:"qYh60Wivdgs"},
-  {jaar:"2023/2024", thema:"Smoorfrêterslaand houd ons warm", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met bekende dingen uit Smoorfrêterslaand zoals het vliegveld en de Midzomerfeesten.", jury:3, publiek:1, fotos:["o5.webp","o6.webp"], yt:"R8hH1Ux24i8"},
-  {jaar:"2022/2023", thema:"Nix is er te zot mee: de maffia", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met als thema Maffia.", jury:1, publiek:1, fotos:["o7.webp","o8.webp"], yt:"Plc8pItvsMM"},
+  {jaar:"2024/2025", am:"lGt6QGBaiPo", thema:"De nomaden trekken de wereld rond op een kameel z'n kont", tekst:"", jury:1, publiek:1, fotos:["o3.webp","o4.webp"], yt:"qYh60Wivdgs"},
+  {jaar:"2023/2024", am:"-7Dvs6NsncA", thema:"Smoorfrêterslaand houd ons warm", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met bekende dingen uit Smoorfrêterslaand zoals het vliegveld en de Midzomerfeesten.", jury:3, publiek:1, fotos:["o5.webp","o6.webp"], yt:"R8hH1Ux24i8"},
+  {jaar:"2022/2023", am:"aAkoKBsilYU", thema:"Nix is er te zot mee: de maffia", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met als thema Maffia.", jury:1, publiek:1, fotos:["o7.webp","o8.webp"], yt:"Plc8pItvsMM"},
   {jaar:"2019/2020", thema:"Jin en al leut, de kermis is waar het gebeurt", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand: als een grote kermiswagen trokken wij door Smoorfrêterslaand.", jury:2, publiek:null, fotos:["o9.webp","o10.webp"], yt:"eqb0JDvdRRw"},
   {jaar:"2018/2019", geenTekening:true, thema:"Ouw 't goande", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een bulldozer voorop, gevolgd door een trekker met daarna een huiskraan.", jury:3, publiek:null, fotos:["o11.webp","o12.jpg","o13.webp"], yt:null},
   {jaar:"2017/2018", thema:"Un gouw fjist", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een trein die een wagon trekt met onze mascotte er bovenop.", jury:1, publiek:1, fotos:["o14.webp"], yt:"1kHDdwcD6bc"},
@@ -726,9 +727,11 @@ function toonWagen(i){
         <div class="prijs">${medal(x.publiek)}<div><small>Publieksprijs</small><b>${plaats(x.publiek)}</b></div></div>
       </div>`}
       ${x.yt?(DEEL?`<a class="btn btn-o" href="https://youtu.be/${x.yt}" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de optocht-video op YouTube</a>`:`<button class="btn btn-o" data-yt="${x.yt}"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de optocht-video</button>`):""}
+      ${x.am?`<div class="wagen-knoppen">`+(DEEL?`<a class="btn btn-g" href="https://youtu.be/${x.am}" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de aftermovie op YouTube</a>`:`<button class="btn btn-g" data-am="${x.am}"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de aftermovie</button>`)+`</div>`:""}
     </div></div>`;
   wagenEl.querySelectorAll(".wagen-fotos img").forEach(img => img.onclick = () => openFoto(fotos, +img.dataset.k));
   const vb = wagenEl.querySelector("[data-yt]"); if (vb) vb.onclick = () => openVideo(vb.dataset.yt);
+  const ab = wagenEl.querySelector("[data-am]"); if (ab) ab.onclick = () => openVideo(ab.dataset.am);
 }
 document.getElementById("w-vorige").onclick = () => toonWagen(w - 1);
 document.getElementById("w-volgende").onclick = () => toonWagen(w + 1);
