@@ -216,9 +216,10 @@ header.vast .merk img{height:44px}
 .sponsors .kop{text-align:center;margin-bottom:50px}
 .sponsors .kop .lead{margin:0 auto}
 .logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
-.logo-grid div{background:#fff;border-radius:16px;aspect-ratio:3/2;display:grid;place-items:center;padding:18px;transition:transform .25s,box-shadow .25s}
-.logo-grid div.donker{background:#111;border:1px solid rgba(255,255,255,.1)}
-.logo-grid div:hover{transform:translateY(-5px);box-shadow:0 0 0 3px var(--oranje)}
+.logo-grid>*{background:#fff;border-radius:16px;aspect-ratio:3/2;display:grid;place-items:center;padding:18px;transition:transform .25s,box-shadow .25s}
+.logo-grid>.donker{background:#111;border:1px solid rgba(255,255,255,.1)}
+.logo-grid>*:hover{transform:translateY(-5px);box-shadow:0 0 0 3px var(--oranje)}
+.logo-grid a{cursor:pointer}
 .logo-grid img{max-height:100%;max-width:100%;object-fit:contain}
 .word-sponsor{margin-top:60px;border-radius:28px;padding:50px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:
   radial-gradient(circle at 100% 0%,rgba(47,174,78,.35),transparent 50%),
@@ -459,7 +460,7 @@ footer{background:#070707;padding:60px 0 30px}
       <div><img src="img/s3.webp" alt="Sponsor RWL loonwerk en transport" loading="lazy"></div>
       <div><img src="img/s4.webp" alt="Sponsor Wijtra" loading="lazy"></div>
       <div><img src="img/s5.webp" alt="Sponsor Jos van Dijk" loading="lazy"></div>
-      <div><img src="img/s6.webp" alt="Sponsor WDR Bouw" loading="lazy"></div>
+      <a href="https://wdrbouw.nl" target="_blank" rel="noopener" title="Naar wdrbouw.nl"><img src="img/s6.webp" alt="Sponsor WDR Bouw" loading="lazy"></a>
       <div class="donker"><img src="img/s7.webp" alt="Sponsor Super Hair" loading="lazy"></div>
       <div><img src="img/s8.webp" alt="Sponsor Jansen Machinehandel" loading="lazy"></div>
       <div><img src="img/s9.webp" alt="Sponsor Marijnissen Infra" loading="lazy"></div>
