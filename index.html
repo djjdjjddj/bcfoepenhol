@@ -609,11 +609,11 @@ const WAGENS = [
   {jaar:"2023/2024", thema:"Smoorfrêterslaand houd ons warm", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met bekende dingen uit Smoorfrêterslaand zoals het vliegveld en de Midzomerfeesten.", jury:3, publiek:1, fotos:["o5.webp","o6.webp"], yt:"R8hH1Ux24i8"},
   {jaar:"2022/2023", thema:"Nix is er te zot mee: de maffia", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met als thema Maffia.", jury:1, publiek:1, fotos:["o7.webp","o8.webp"], yt:"Plc8pItvsMM"},
   {jaar:"2019/2020", thema:"Jin en al leut, de kermis is waar het gebeurt", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand: als een grote kermiswagen trokken wij door Smoorfrêterslaand.", jury:2, publiek:null, fotos:["o9.webp","o10.webp"], yt:"eqb0JDvdRRw"},
-  {jaar:"2018/2019", thema:"Ouw 't goande", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een bulldozer voorop, gevolgd door een trekker met daarna een huiskraan.", jury:3, publiek:null, fotos:["o11.webp","o12.jpg","o13.webp"], yt:null},
+  {jaar:"2018/2019", geenTekening:true, thema:"Ouw 't goande", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een bulldozer voorop, gevolgd door een trekker met daarna een huiskraan.", jury:3, publiek:null, fotos:["o11.webp","o12.jpg","o13.webp"], yt:null},
   {jaar:"2017/2018", thema:"Un gouw fjist", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een trein die een wagon trekt met onze mascotte er bovenop.", jury:1, publiek:1, fotos:["o14.webp"], yt:"1kHDdwcD6bc"},
-  {jaar:"2016/2017", thema:"Doe du wir mee", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een schaftkeet met mensen die bezig zijn met werkzaamheden.", jury:null, publiek:null, fotos:["o15.webp","o16.webp"], yt:"lZIvqas0cE8"},
-  {jaar:"2015/2016", thema:"Oe lap tet tum", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand. Dit was het eerste jaar dat de jeugd het overnam van de ouderen.", jury:null, publiek:null, fotos:["o17.webp","o18.webp"], yt:"lIzS-14I4sk"},
-  {jaar:"2014/2015", thema:"'t Is ne puzzel", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een wagen die volledig in het teken stond van puzzels.", jury:null, publiek:null, fotos:["o19.webp","o20.webp"], yt:"sVkipQ3BeyE"},
+  {jaar:"2016/2017", geenTekening:true, thema:"Doe du wir mee", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een schaftkeet met mensen die bezig zijn met werkzaamheden.", jury:null, publiek:null, fotos:["o15.webp","o16.webp"], yt:"lZIvqas0cE8"},
+  {jaar:"2015/2016", geenTekening:true, thema:"Oe lap tet tum", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand. Dit was het eerste jaar dat de jeugd het overnam van de ouderen.", jury:null, publiek:null, fotos:["o17.webp","o18.webp"], yt:"lIzS-14I4sk"},
+  {jaar:"2014/2015", geenTekening:true, thema:"'t Is ne puzzel", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een wagen die volledig in het teken stond van puzzels.", jury:null, publiek:null, fotos:["o19.webp","o20.webp"], yt:"sVkipQ3BeyE"},
 ];
 const FOTOS = ["g12","g13","g14","g15","g16","g17","g18","g19","g20","g21","g22","g23","g1","g2","g3","g4","g5","g6","g7","g9","g10","g11"]
   .map(n => "img/" + n + (n==="g13" ? ".jpg" : ".webp"));
@@ -709,7 +709,7 @@ function toonWagen(i){
   wagenEl.innerHTML = `<div class="wagen">
     <div class="wagen-fotos ${fotos.length===1?"een":""}">
       ${fotos.map((f, k) => `<img class="f${k+1}" src="${f}" alt="Wagen ${x.jaar}" data-k="${k}">`).join("")}
-      ${fotos.length>1?'<span class="tekening-tag">Tekening → wagen</span>':''}
+      ${fotos.length>1&&!x.geenTekening?'<span class="tekening-tag">Tekening → wagen</span>':''}
     </div>
     <div>
       <div class="jaar">${x.jaar}</div>
