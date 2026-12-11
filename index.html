@@ -179,9 +179,11 @@ header.vast .merk img{height:44px}
 .fotos{background:var(--zwart)}
 .fotos .kop{text-align:center;margin-bottom:46px}
 .fotos .kop .lead{margin:0 auto}
-.grid{columns:4 240px;column-gap:14px}
-.grid figure{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--zwart-3)}
-.grid img{width:100%;transition:transform .5s,filter .5s}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.grid figure{margin:0;aspect-ratio:1/1;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--zwart-3)}
+.grid img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .5s}
 .grid figure:hover img{transform:scale(1.06);filter:saturate(1.2)}
 .grid figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--oranje);transition:box-shadow .3s;border-radius:14px}
 .grid figure:hover::after{box-shadow:inset 0 0 0 4px var(--oranje)}
@@ -195,6 +197,8 @@ header.vast .merk img{height:44px}
 .archief-grid figure:hover::after{box-shadow:inset 0 0 0 4px var(--oranje)}
 @media(max-width:900px){.archief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.archief-grid{grid-template-columns:1fr}}
+.lightbox.enkel .vorige,.lightbox.enkel .volgende,#lb.enkel .vorige,#lb.enkel .volgende{display:none}
+.meer-tag{position:absolute;z-index:2;top:10px;right:10px;background:var(--zwart);color:var(--oranje);font-weight:800;font-size:.75rem;padding:5px 10px;border-radius:999px}
 .archief figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-weight:700;font-size:.92rem;line-height:1.3;pointer-events:none}
 .archief figure figcaption b{display:block;color:var(--oranje);font-size:.75rem;letter-spacing:1.5px;text-transform:uppercase}
 
@@ -641,7 +645,7 @@ const WAGENS = [
   {jaar:"2015/2016", geenTekening:true, thema:"Oe lap tet tum", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand. Dit was het eerste jaar dat de jeugd het overnam van de ouderen.", jury:null, publiek:null, fotos:["o17.webp","o18.webp"], yt:"lIzS-14I4sk"},
   {jaar:"2014/2015", geenTekening:true, thema:"'t Is ne puzzel", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een wagen die volledig in het teken stond van puzzels.", jury:null, publiek:null, fotos:["o19.webp","o20.webp"], yt:"sVkipQ3BeyE"},
 ];
-const FOTOS = ["g12","g13","g14","g15","g16","g17","g18","g19","g20","g21","g22","g23","g1","g2","g3","g4","g5","g6","g7","g9","g10","g11","v1","v2","v3","v4","v5","v6","v7","v8","v9","v10","v11","v12","v13","v14"]
+const FOTOS = ["g12","g13","v1","g14","g15","v2","g16","g17","v3","g18","g19","v4","g20","g21","v5","g22","g23","v6","g1","g2","v7","g3","g4","v8","g5","g6","v9","g7","g9","v10","g10","g11","v11","v12","v13","v14"]
   .map(n => "img/" + n + (n==="g13" ? ".jpg" : ".webp"));
 
 /* ---------- Header ---------- */
@@ -664,7 +668,7 @@ toon(0);
 const lb = document.getElementById("lb"), lbIn = document.getElementById("lb-inhoud");
 let lijst = [], li = 0;
 function openFoto(arr, i){ lijst = arr; li = i; lb.classList.remove("video-modus"); toonFoto(); lb.classList.add("open"); }
-function toonFoto(){ lbIn.innerHTML = `<img src="${lijst[li]}" alt="">`; }
+function toonFoto(){ lbIn.innerHTML = `<img src="${lijst[li]}" alt="">`; lb.classList.toggle("enkel", lijst.length < 2); }
 function openVideo(id){ lb.classList.add("video-modus","open"); lbIn.innerHTML = `<div class="vid"><div id="lb-speler"></div></div>`; maakSpeler("lb-speler", id); }
 function sluit(){ lb.classList.remove("open"); lbIn.innerHTML = ""; }
 lb.querySelector(".x").onclick = sluit;
@@ -775,23 +779,21 @@ document.getElementById("meer-fotos").onclick = e => { grid.querySelectorAll(".v
 
 /* ---------- Archief ---------- */
 const ARCHIEF = [
-  ["t-2009","2009","'t Oog gegrepen"],
-  ["t-2011","2010/2011","Het geluk straalt er van af in Las Vegas"],
-  ["t-2012a","2011/2012","Ontwerp 2011/2012"],
-  ["t-2012b","2012","Ontwerp 2012"],
-  ["t-2013","2013","We spelen de stralende sterren van de hemel"],
-  ["t-2017","2017","Ontwerp 2017"],
-  ["t-scene","Jaar onbekend","We zette ut in scène"],
-  ["t-crim","Jaar onbekend","'t Is geheel criminjeel"],
-  ["t-kop1","Detail","Las Vegas, 2010/2011"],
-  ["t-kop2","Detail","Ontwerp 2017"],
-  ["t-kop3","Detail","Ontwerp 2011/2012"]
+  [["t-2009","t-2009-d1","t-2009-d2"],"2009","'t Oog gegrepen"],
+  [["t-2011","t-2011-d","t-kop1"],"2010/2011","Het geluk straalt er van af in Las Vegas"],
+  [["t-2012a","t-kop3"],"2011/2012","Ontwerp 2011/2012"],
+  [["t-2012b"],"2012","Ontwerp 2012"],
+  [["t-2013"],"2013","We spelen de stralende sterren van de hemel"],
+  [["t-2017","t-kop2"],"2017","Ontwerp 2017"],
+  [["t-scene"],"Jaar onbekend","We zette ut in scène"],
+  [["t-crim"],"Jaar onbekend","'t Is geheel criminjeel"]
 ];
-const archGrid = document.getElementById("archief-grid"), archSrc = ARCHIEF.map(a => "img/" + a[0] + ".webp");
-ARCHIEF.forEach((a, i) => {
+const archGrid = document.getElementById("archief-grid");
+ARCHIEF.forEach(([imgs, jaar, titel]) => {
+  const src = imgs.map(n => "img/" + n + ".webp");
   const fig = document.createElement("figure");
-  fig.innerHTML = `<img src="${archSrc[i]}" alt="Tekening ${a[2]} (${a[1]})" loading="lazy"><figcaption><b>${a[1]}</b>${a[2]}</figcaption>`;
-  fig.onclick = () => openFoto(archSrc, i);
+  fig.innerHTML = `<img src="${src[0]}" alt="Tekening ${titel} (${jaar})" loading="lazy">${src.length>1?`<span class="meer-tag">+${src.length-1} close-up${src.length>2?"s":""}</span>`:""}<figcaption><b>${jaar}</b>${titel}</figcaption>`;
+  fig.onclick = () => openFoto(src, 0);
   archGrid.append(fig);
 });
 
