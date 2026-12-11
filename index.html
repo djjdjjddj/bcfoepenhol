@@ -694,6 +694,7 @@ document.querySelectorAll(".menu a").forEach(a => a.onclick = () => document.bod
 document.querySelector(".merk").onclick = e => { e.preventDefault(); document.body.classList.remove("menu-open"); scrollTo({top:0, behavior:"smooth"}); history.replaceState(null, "", location.pathname + location.search); };
 
 /* ---------- Hero slideshow ---------- */
+if (matchMedia("(max-width:700px)").matches) document.querySelector('.slides img[src="img/slide-schuur.webp"]')?.remove();
 const slides = [...document.querySelectorAll(".slides img")];
 const dots = document.querySelector(".dots");
 let s = 0, timer;
