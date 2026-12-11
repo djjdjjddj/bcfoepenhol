@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B.C. Foepenhol · Carnavalsbouwclub uit Bosschenhoofd</title>
+<meta name="description" content="B.C. Foepenhol: carnavalsbouwclub uit Bosschenhoofd. Sinds 1991 bouwen wij wagens voor de optocht van Smoorfrêterslaand.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oranje:#ff7a00;
+  --oranje-2:#ffa23a;
+  --zwart:#0d0d0d;
+  --zwart-2:#161616;
+  --zwart-3:#202020;
+  --groen:#2fae4e;
+  --rood:#e2262c;
+  --wit:#fff7ee;
+  --grijs:#b9b2aa;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--zwart);color:var(--wit);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,.display{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1.05}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+section{position:relative;padding:110px 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--oranje);font-weight:800;text-transform:uppercase;letter-spacing:3px;font-size:.8rem;margin-bottom:14px}
+.kicker::before{content:"";width:28px;height:3px;background:var(--oranje);border-radius:3px}
+.title{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:18px}
+.title .o{color:var(--oranje)}
+.lead{color:var(--grijs);font-size:1.1rem;max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:800;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;transition:transform .2s,background .2s,color .2s,box-shadow .2s;font-family:inherit}
+.btn-o{background:var(--oranje);color:var(--zwart);box-shadow:0 8px 30px -8px rgba(255,122,0,.7)}
+.btn-o:hover{transform:translateY(-3px);background:var(--oranje-2)}
+.btn-g{border-color:rgba(255,255,255,.35);color:var(--wit);background:rgba(0,0,0,.25);backdrop-filter:blur(6px)}
+.btn-g:hover{border-color:var(--oranje);color:var(--oranje);transform:translateY(-3px)}
+
+/* Narrenruit: het harlekijnpatroon van de nar */
+.ruit{height:22px;background:
+  linear-gradient(135deg,var(--zwart) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(225deg,var(--zwart) 25%,transparent 25%) -11px 0/22px 22px,
+  linear-gradient(315deg,var(--zwart) 25%,transparent 25%) 0 0/22px 22px,
+  linear-gradient(45deg,var(--zwart) 25%,transparent 25%) 0 0/22px 22px,
+  linear-gradient(90deg,var(--groen) 0 33.3%,var(--oranje) 33.3% 66.6%,var(--rood) 66.6%) 0 0/66px 22px}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
+header.vast{background:rgba(13,13,13,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,122,0,.25);padding:8px 0}
+.nav{display:flex;align-items:center;gap:28px}
+.merk{display:flex;align-items:center;gap:12px;text-decoration:none}
+.merk img{height:54px;width:auto;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5));transition:height .3s}
+header.vast .merk img{height:44px}
+.merk span{font-family:"Bowlby One";font-size:1.25rem}
+.merk span b{color:var(--oranje);font-weight:400}
+.menu{display:flex;gap:4px;margin-left:auto;list-style:none}
+.menu a{white-space:nowrap;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:999px;transition:background .2s,color .2s;font-size:.95rem}
+.menu a:hover{background:rgba(255,122,0,.15);color:var(--oranje)}
+.soc{display:flex;gap:6px}
+.soc a{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.08);transition:background .2s,transform .2s}
+.soc a:hover{background:var(--oranje);transform:translateY(-2px)}
+.soc a:hover svg{fill:var(--zwart)}
+.soc svg{width:17px;height:17px;fill:var(--wit)}
+.burger{display:none;margin-left:auto;background:none;border:0;cursor:pointer;width:44px;height:44px}
+.burger span{display:block;height:3px;background:var(--wit);margin:6px 8px;border-radius:3px;transition:.3s}
+@media(max-width:1120px){.nav>.soc{display:none}}
+@media(max-width:980px){
+  .soc{display:none}
+  .burger{display:block}
+  .menu{position:fixed;inset:0;background:rgba(13,13,13,.97);flex-direction:column;align-items:center;justify-content:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .3s}
+  .menu a{font-size:1.6rem;font-family:"Bowlby One";font-weight:400}
+  body.menu-open .menu{opacity:1;pointer-events:auto}
+  body.menu-open .burger span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+  body.menu-open .burger span:nth-child(2){opacity:0}
+  body.menu-open .burger span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+  .burger{position:relative;z-index:60}
+}
+
+/* ---------- Hero ---------- */
+.hero{height:100svh;min-height:620px;padding:0;display:flex;align-items:flex-end;overflow:hidden}
+.slides{position:absolute;inset:0}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 7s linear}
+.slides img.aan{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(13,13,13,.55) 0%,rgba(13,13,13,0) 25%,rgba(13,13,13,.2) 55%,rgba(13,13,13,.95) 100%),
+  linear-gradient(90deg,rgba(13,13,13,.75) 0%,rgba(13,13,13,0) 65%)}
+.hero-in{position:relative;z-index:2;padding-bottom:110px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+.hero h1{font-size:clamp(3.2rem,10vw,8rem);text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.hero h1 .o{color:var(--oranje);display:block}
+.hero p{font-size:clamp(1.05rem,2vw,1.35rem);margin:18px 0 30px;max-width:560px;color:#eee}
+.hero .knoppen{display:flex;gap:14px;flex-wrap:wrap}
+.hero-nar{width:clamp(130px,17vw,230px);animation:wiebel 4s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.7))}
+@keyframes wiebel{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(-12px)}}
+.dots{position:absolute;z-index:3;bottom:40px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.4);cursor:pointer;transition:width .3s,background .3s}
+.dots button.aan{width:30px;background:var(--oranje)}
+@media(max-width:700px){.hero-in{grid-template-columns:1fr}.hero-nar{display:none}}
+
+/* ---------- Cijfers ---------- */
+.cijfers{padding:0;background:var(--oranje);color:var(--zwart)}
+.cijfers .wrap{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.cijfer{padding:34px 10px}
+.cijfer + .cijfer{border-left:2px solid rgba(0,0,0,.15)}
+.cijfer b{display:block;font-family:"Bowlby One";font-size:clamp(2rem,4vw,3rem);font-weight:400;line-height:1}
+.cijfer span{font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:.78rem}
+@media(max-width:700px){.cijfers .wrap{grid-template-columns:repeat(2,1fr)}.cijfer:nth-child(3){border-left:0}.cijfer:nth-child(n+3){border-top:2px solid rgba(0,0,0,.15)}}
+
+/* ---------- Aftermovie ---------- */
+.after{background:radial-gradient(ellipse at 80% 0%,rgba(255,122,0,.18),transparent 60%),var(--zwart)}
+.after .kop{text-align:center;margin-bottom:44px}
+.after .kop .lead{margin:0 auto}
+.video{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;cursor:pointer;box-shadow:0 30px 80px -20px rgba(255,122,0,.45),0 0 0 3px var(--oranje)}
+.video img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.video:hover img{transform:scale(1.04)}
+.video::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%)}
+.play{position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:var(--oranje);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,122,0,.7);animation:puls 2s infinite;border:0;cursor:pointer}
+.play svg{width:36px;fill:var(--zwart);margin-left:6px}
+@keyframes puls{70%{box-shadow:0 0 0 26px rgba(255,122,0,0)}100%{box-shadow:0 0 0 0 rgba(255,122,0,0)}}
+.video .label{position:absolute;z-index:2;left:28px;bottom:22px;font-family:"Bowlby One";font-size:clamp(1.2rem,3vw,2rem)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5}
+.video.speelt{cursor:auto}
+.video.speelt::after{display:none}
+
+/* ---------- Wagens ---------- */
+.wagens{background:var(--zwart-2)}
+.wagens .kop{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.jaren{display:flex;gap:8px;flex-wrap:wrap}
+.jaren button{background:var(--zwart-3);color:var(--wit);border:1px solid rgba(255,255,255,.1);padding:8px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.85rem;transition:.2s}
+.jaren button:hover{border-color:var(--oranje)}
+.jaren button.aan{background:var(--oranje);color:var(--zwart);border-color:var(--oranje)}
+.wagen{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;animation:in .5s ease}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wagen-fotos{position:relative;min-height:440px}
+.wagen-fotos img{position:absolute;border-radius:var(--radius);object-fit:cover;box-shadow:0 25px 60px -15px rgba(0,0,0,.8);cursor:zoom-in;transition:transform .3s}
+.wagen-fotos img:hover{transform:scale(1.02) rotate(0deg)!important;z-index:3}
+.wagen-fotos .f1{width:68%;height:78%;left:0;top:0;transform:rotate(-2deg);border:4px solid var(--zwart-3)}
+.wagen-fotos .f2{width:58%;height:66%;right:0;bottom:0;transform:rotate(2.5deg);border:4px solid var(--oranje)}
+.wagen-fotos .f3{width:40%;height:42%;left:6%;bottom:0;transform:rotate(3deg);border:4px solid var(--groen)}
+.wagen-fotos.een .f1{width:100%;height:100%;transform:none}
+.tekening-tag{position:absolute;z-index:4;left:12px;top:12px;background:var(--zwart);color:var(--oranje);font-weight:800;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.wagen .jaar{font-family:"Bowlby One";font-size:clamp(3rem,7vw,5.5rem);color:transparent;-webkit-text-stroke:2px var(--oranje);line-height:1}
+.wagen h3{font-size:clamp(1.5rem,3vw,2.2rem);margin:12px 0 16px}
+.wagen p{color:var(--grijs);margin-bottom:24px}
+.uitslag{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.prijs{display:flex;align-items:center;gap:12px;background:var(--zwart-3);border-radius:14px;padding:12px 18px;border:1px solid rgba(255,255,255,.07)}
+.prijs .medal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-family:"Bowlby One";font-size:1rem;color:var(--zwart)}
+.medal.p1{background:linear-gradient(135deg,#ffe27a,#e6a700)}
+.medal.p2{background:linear-gradient(135deg,#f2f2f2,#a9a9a9)}
+.medal.p3{background:linear-gradient(135deg,#f0b07a,#a8612a)}
+.medal.p0{background:var(--zwart);color:var(--grijs);border:2px solid rgba(255,255,255,.15)}
+.prijs small{display:block;color:var(--grijs);font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.prijs b{font-size:1rem}
+.pijlen{display:flex;gap:10px;margin-top:40px;justify-content:center}
+.pijlen button{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.2);background:none;color:var(--wit);font-size:1.3rem;cursor:pointer;transition:.2s}
+.pijlen button:hover{border-color:var(--oranje);background:var(--oranje);color:var(--zwart)}
+@media(max-width:860px){.wagen{grid-template-columns:1fr;gap:30px}.wagen-fotos{min-height:320px}}
+
+/* ---------- Foto's ---------- */
+.fotos{background:var(--zwart)}
+.fotos .kop{text-align:center;margin-bottom:46px}
+.fotos .kop .lead{margin:0 auto}
+.grid{columns:4 240px;column-gap:14px}
+.grid figure{break-inside:avoid;margin-bottom:14px;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative;background:var(--zwart-3)}
+.grid img{width:100%;transition:transform .5s,filter .5s}
+.grid figure:hover img{transform:scale(1.06);filter:saturate(1.2)}
+.grid figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--oranje);transition:box-shadow .3s;border-radius:14px}
+.grid figure:hover::after{box-shadow:inset 0 0 0 4px var(--oranje)}
+.grid figure.verborgen{display:none}
+.meer{text-align:center;margin-top:34px}
+
+/* ---------- Geschiedenis ---------- */
+.historie{background:var(--zwart-2);overflow:hidden}
+.historie .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.hist-beeld{position:relative}
+.hist-beeld .schuur{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:85%;box-shadow:0 30px 70px -20px #000}
+.hist-beeld .nar{position:absolute;width:52%;right:-4%;bottom:-6%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.7));animation:wiebel 5s ease-in-out infinite}
+.hist-beeld .sinds{position:absolute;left:-10px;top:30px;background:var(--oranje);color:var(--zwart);padding:14px 20px;border-radius:16px;font-family:"Bowlby One";line-height:1;transform:rotate(-6deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hist-beeld .sinds small{display:block;font-family:Inter;font-weight:800;font-size:.7rem;letter-spacing:2px}
+.hist-beeld .sinds b{font-size:2.4rem;font-weight:400}
+.verhaal p{color:#ddd5cc;margin-bottom:16px}
+.verhaal p:first-of-type{font-size:1.2rem;color:var(--wit);font-weight:600}
+.tijdlijn{display:flex;gap:0;margin-top:30px;border-top:2px dashed rgba(255,122,0,.4);padding-top:22px}
+.tijdlijn div{flex:1;position:relative}
+.tijdlijn div::before{content:"";position:absolute;top:-30px;left:0;width:14px;height:14px;border-radius:50%;background:var(--oranje);box-shadow:0 0 0 5px var(--zwart-2)}
+.tijdlijn b{font-family:"Bowlby One";font-weight:400;color:var(--oranje);font-size:1.4rem}
+.tijdlijn span{display:block;color:var(--grijs);font-size:.85rem;padding-right:10px}
+@media(max-width:860px){.historie .wrap{grid-template-columns:1fr;gap:60px}.hist-beeld{max-width:460px}}
+
+/* ---------- Socials ---------- */
+.socials{background:linear-gradient(135deg,var(--oranje),#ff5a00);color:var(--zwart);padding:100px 0}
+.socials .title .o{color:var(--wit)}
+.socials .lead{color:rgba(0,0,0,.7)}
+.soc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
+.soc-kaart{background:var(--zwart);color:var(--wit);border-radius:20px;padding:26px 22px;text-decoration:none;display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.soc-kaart:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.soc-kaart .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
+.soc-kaart .ic svg{width:26px;height:26px;fill:#fff}
+.soc-kaart b{font-size:1.1rem}
+.soc-kaart span{color:var(--grijs);font-size:.85rem}
+.soc-kaart em{font-style:normal;color:var(--oranje);font-weight:700;font-size:.85rem;margin-top:auto}
+@media(max-width:980px){.soc-grid{grid-template-columns:repeat(2,1fr)}.soc-kaart:last-child{grid-column:span 2}}
+
+/* ---------- Sponsoren ---------- */
+.sponsors{background:var(--zwart)}
+.sponsors .kop{text-align:center;margin-bottom:50px}
+.sponsors .kop .lead{margin:0 auto}
+.logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.logo-grid div{background:#fff;border-radius:16px;aspect-ratio:3/2;display:grid;place-items:center;padding:18px;transition:transform .25s,box-shadow .25s}
+.logo-grid div.donker{background:#111;border:1px solid rgba(255,255,255,.1)}
+.logo-grid div:hover{transform:translateY(-5px);box-shadow:0 0 0 3px var(--oranje)}
+.logo-grid img{max-height:100%;max-width:100%;object-fit:contain}
+.word-sponsor{margin-top:60px;border-radius:28px;padding:50px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;background:
+  radial-gradient(circle at 100% 0%,rgba(47,174,78,.35),transparent 50%),
+  radial-gradient(circle at 0% 100%,rgba(226,38,44,.3),transparent 50%),var(--zwart-3);border:1px solid rgba(255,122,0,.3)}
+.word-sponsor h3{font-size:clamp(1.6rem,3.5vw,2.6rem)}
+.word-sponsor .hash{color:var(--oranje);font-weight:800;letter-spacing:2px;margin-bottom:8px}
+.word-sponsor p{color:var(--grijs);margin-top:8px}
+@media(max-width:700px){.word-sponsor{grid-template-columns:1fr;padding:34px}}
+
+/* ---------- Contact ---------- */
+.contact{background:var(--zwart-2)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:60px}
+.info-blok{display:flex;gap:16px;align-items:flex-start;margin-top:26px}
+.info-blok .ic{flex:none;width:48px;height:48px;border-radius:14px;background:rgba(255,122,0,.15);display:grid;place-items:center}
+.info-blok .ic svg{width:22px;fill:var(--oranje)}
+.info-blok small{display:block;color:var(--grijs);text-transform:uppercase;letter-spacing:1.5px;font-size:.72rem;font-weight:700}
+.info-blok a,.info-blok b{font-weight:700;font-size:1.05rem;text-decoration:none}
+.info-blok a:hover{color:var(--oranje)}
+.kaart{margin-top:30px;border-radius:18px;overflow:hidden;height:230px;border:2px solid rgba(255,122,0,.4)}
+.kaart iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+form{background:var(--zwart-3);border-radius:24px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:16px;border:1px solid rgba(255,255,255,.06)}
+form h3{grid-column:1/-1;font-size:1.6rem}
+form label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:.88rem}
+form label.vol{grid-column:1/-1}
+form label i{color:var(--oranje);font-style:normal}
+input,textarea{background:var(--zwart);border:2px solid rgba(255,255,255,.08);border-radius:12px;padding:13px 15px;color:var(--wit);font:inherit;transition:border .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--oranje)}
+textarea{min-height:130px;resize:vertical}
+form .btn{grid-column:1/-1;justify-content:center}
+form .noot{grid-column:1/-1;color:var(--grijs);font-size:.8rem;text-align:center}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:26px}}
+
+/* ---------- Footer ---------- */
+footer{background:#070707;padding:60px 0 30px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.foot img{height:80px;margin-bottom:14px}
+.foot h4{font-family:"Bowlby One";font-weight:400;color:var(--oranje);margin-bottom:12px;font-size:1.05rem}
+.foot p,.foot li{color:var(--grijs);font-size:.92rem;list-style:none}
+.foot li a{text-decoration:none}
+.foot li a:hover{color:var(--oranje)}
+.foot .soc{margin-top:14px;display:flex}
+.copy{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);color:#777;font-size:.82rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+/* ---------- Lightbox / video-modal ---------- */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:4vw}
+.lb.open{display:flex}
+.lb img{max-height:88vh;max-width:92vw;border-radius:12px;box-shadow:0 0 0 3px var(--oranje)}
+.lb .vid{width:min(1100px,92vw);aspect-ratio:16/9}
+.lb .vid iframe{width:100%;height:100%;border:0;border-radius:14px;display:block}
+.lb .x,.lb .vorige,.lb .volgende{position:absolute;background:var(--oranje);color:var(--zwart);border:0;width:50px;height:50px;border-radius:50%;font-size:1.4rem;font-weight:800;cursor:pointer}
+.lb .x{top:20px;right:20px}
+.lb .vorige{left:20px;top:50%}
+.lb .volgende{right:20px;top:50%}
+.lb.video-modus .vorige,.lb.video-modus .volgende{display:none}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.zicht{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Iconen -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM21.9 7.9c-.1-1.6-.4-3-1.6-4.2-1.2-1.2-2.6-1.5-4.2-1.6-1.6-.1-6.6-.1-8.2 0-1.6.1-3 .4-4.2 1.6S2.2 6.3 2.1 7.9c-.1 1.6-.1 6.6 0 8.2.1 1.6.4 3 1.6 4.2 1.2 1.2 2.6 1.5 4.2 1.6 1.6.1 6.6.1 8.2 0 1.6-.1 3-.4 4.2-1.6 1.2-1.2 1.5-2.6 1.6-4.2.1-1.6.1-6.6 0-8.2zm-2.2 10.4a3.3 3.3 0 0 1-1.9 1.9c-1.3.5-4.3.4-5.8.4s-4.5.1-5.8-.4a3.3 3.3 0 0 1-1.9-1.9c-.5-1.3-.4-4.3-.4-5.8s-.1-4.5.4-5.8a3.3 3.3 0 0 1 1.9-1.9c1.3-.5 4.3-.4 5.8-.4s4.5-.1 5.8.4a3.3 3.3 0 0 1 1.9 1.9c.5 1.3.4 4.3.4 5.8s.1 4.5-.4 5.8z"/></symbol>
+  <symbol id="i-tt" viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.7V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 4.8 1.5V6.7h-1z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></symbol>
+  <symbol id="i-sp" viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.1a.7.7 0 0 1-.9.2c-2.5-1.5-5.6-1.8-9.3-1a.7.7 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9zm1.3-2.9a.8.8 0 0 1-1.1.3c-2.8-1.7-7.1-2.2-10.4-1.2a.8.8 0 1 1-.5-1.6c3.8-1.1 8.5-.6 11.7 1.4.4.2.5.7.3 1.1zm.1-3c-3.4-2-8.9-2.2-12.1-1.2a1 1 0 1 1-.6-1.9c3.7-1.1 9.8-.9 13.7 1.4a1 1 0 0 1-1 1.7z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="merk" href="#top"><img src="img/logo.webp" alt="Logo B.C. Foepenhol"><span>B.C. <b>Foepenhol</b></span></a>
+    <ul class="menu">
+      <li><a href="#aftermovie">Aftermovie</a></li>
+      <li><a href="#wagens">Ontwerpen</a></li>
+      <li><a href="#fotos">Foto's</a></li>
+      <li><a href="#over-ons">Over ons</a></li>
+      <li><a href="#sponsoren">Sponsoren</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="soc">
+      <a href="https://www.facebook.com/profile.php?id=61557776311903&sk=photos" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="https://www.instagram.com/bc_foepenhol/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://www.tiktok.com/@bc_foepenhol" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+      <a href="https://www.youtube.com/@BCFoepenhol" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      <a href="https://open.spotify.com/artist/4DUotSCOCl9fxWmceKLIxj" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-sp"/></svg></a>
+    </div>
+    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="slides">
+    <img src="img/hero2.jpg" alt="" class="aan">
+    <img src="img/hero4.webp" alt="">
+    <img src="img/hero3.webp" alt="">
+    <img src="img/hero8.webp" alt="">
+    <img src="img/hero1.webp" alt="" style="object-position:center 30%">
+    <img src="img/hero7.webp" alt="">
+  </div>
+  <div class="wrap hero-in">
+    <div>
+      <div class="kicker">Carnavalsbouwclub · sinds 1991</div>
+      <h1>B.C.<span class="o">Foepenhol</span></h1>
+      <p>Carnavalsbouwclub afkomstig uit Bosschenhoofd. Elk jaar bouwen we met z'n allen een wagen voor de optocht van Smoorfrêterslaand.</p>
+      <div class="knoppen">
+        <a class="btn btn-o" href="#aftermovie"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de aftermovie</a>
+        <a class="btn btn-g" href="#over-ons">Meer info</a>
+      </div>
+    </div>
+    <img class="hero-nar" src="img/mascotte.webp" alt="De nar, mascotte van B.C. Foepenhol">
+  </div>
+  <div class="dots"></div>
+</section>
+<div class="ruit"></div>
+
+<!-- CIJFERS -->
+<section class="cijfers">
+  <div class="wrap">
+    <div class="cijfer"><b>1991</b><span>Opgericht</span></div>
+    <div class="cijfer"><b>35</b><span>Jaar bouwplezier</span></div>
+    <div class="cijfer"><b>3×</b><span>1e plaats jury</span></div>
+    <div class="cijfer"><b>4×</b><span>1e publieksprijs</span></div>
+  </div>
+</section>
+
+<!-- AFTERMOVIE -->
+<section class="after" id="aftermovie">
+  <div class="wrap">
+    <div class="kop reveal">
+      <div class="kicker">Nieuw</div>
+      <h2 class="title">De aftermovie van <span class="o">2025/2026</span></h2>
+      <p class="lead">Van de eerste las in de bouwschuur tot de optocht: herbeleef het seizoen van “We klappe d'rop”.</p>
+    </div>
+    <div class="video reveal" id="aftermovie-video" data-yt="N3MeMTbHMPA">
+      <img src="https://i.ytimg.com/vi/N3MeMTbHMPA/maxresdefault.jpg" onerror="this.src='img/hero2.jpg'" alt="Aftermovie 2025/2026">
+      <button class="play" aria-label="Afspelen"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+      <div class="label">Aftermovie 2025/2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- WAGENS / ONTWERPEN -->
+<section class="wagens" id="wagens">
+  <div class="wrap">
+    <div class="kop reveal">
+      <div>
+        <div class="kicker">Ontwerpen</div>
+        <h2 class="title">Onze <span class="o">wagens</span></h2>
+        <p class="lead">Hier onze ontwerpen van de afgelopen jaren: van tekening tot optocht.</p>
+      </div>
+      <div class="jaren" id="jaren"></div>
+    </div>
+    <div id="wagen"></div>
+    <div class="pijlen">
+      <button id="w-vorige" aria-label="Vorig jaar">←</button>
+      <button id="w-volgende" aria-label="Volgend jaar">→</button>
+    </div>
+  </div>
+</section>
+<div class="ruit"></div>
+
+<!-- FOTO'S -->
+<section class="fotos" id="fotos">
+  <div class="wrap">
+    <div class="kop reveal">
+      <div class="kicker">Galerij</div>
+      <h2 class="title">Foto's uit de <span class="o">schuur</span> en van de <span class="o">straat</span></h2>
+      <p class="lead">Klik op een foto om hem groot te bekijken. Meer foto's vind je op onze <a href="https://www.facebook.com/profile.php?id=61557776311903&sk=photos" target="_blank" rel="noopener" style="color:var(--oranje)">Facebook</a>.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="meer"><button class="btn btn-o" id="meer-fotos">Meer foto's laden</button></div>
+  </div>
+</section>
+
+<!-- GESCHIEDENIS -->
+<section class="historie" id="over-ons">
+  <div class="wrap">
+    <div class="hist-beeld reveal">
+      <img class="schuur" src="img/bouw.webp" alt="Bouwen in de bouwschuur">
+      <div class="sinds"><small>SINDS</small><b>1991</b></div>
+      <img class="nar" src="img/mascotte.webp" alt="Mascotte">
+    </div>
+    <div class="verhaal reveal">
+      <div class="kicker">Over ons</div>
+      <h2 class="title">Onze <span class="o">geschiedenis</span></h2>
+      <p>Hallo Carnavalsvierder! Op deze prachtige site vertellen wij iets over onze mooie bouwclub.</p>
+      <p>Dan moet ik eerst even terug naar begin jaren negentig, toen wij (een 10-tal vrienden) bouwclub Foepenhol hebben opgericht. Als ik het goed heb, zijn we in het jaar 1991 begonnen met het bouwen van een grote wagen.</p>
+      <p>We hebben toen in de beginjaren ook in diverse grote omliggende steden optochten gereden en daarbij mooie prijzen behaald. Dit hebben we enkele jaren kunnen doen tot we geen bouwplek meer hadden, en ook omdat we op een leeftijd gekomen waren om voor onszelf een nestje te bouwen.</p>
+      <p>Nadat in 2007 Hans Hagens ons een bouwplek had toegezegd, begon het gelijk bij iedereen weer te kriebelen en konden we onze hobby oppakken, en weer lekker aan de gang met het bouwen van een wagen. Sindsdien hebben we al vele mooie prijzen binnengesleept met diverse optochten, maar zeker ook met die van Smoorfrêterslaand. Want we bouwen onze wagen toch altijd op het motto van Smoorfrêterslaand.</p>
+      <div class="tijdlijn">
+        <div><b>1991</b><span>Opgericht door een 10-tal vrienden</span></div>
+        <div><b>2007</b><span>Nieuwe bouwplek, weer aan de slag</span></div>
+        <div><b>2015</b><span>De jeugd neemt het stokje over</span></div>
+        <div><b>Nu</b><span>Elk jaar een wagen voor Smoorfrêterslaand</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIALS -->
+<section class="socials" id="socials">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker" style="color:var(--zwart)">Socials</div>
+      <h2 class="title">Bekijk onze <span class="o">socials</span></h2>
+      <p class="lead">Volg ons, zo blijf je op de hoogte van wat er gebeurt in en rond de bouwschuur.</p>
+    </div>
+    <div class="soc-grid">
+      <a class="soc-kaart reveal" href="https://www.facebook.com/profile.php?id=61557776311903&sk=photos" target="_blank" rel="noopener"><div class="ic" style="background:#1877f2"><svg><use href="#i-fb"/></svg></div><b>Facebook</b><span>Foto's en nieuws</span><em>Volgen →</em></a>
+      <a class="soc-kaart reveal" href="https://www.instagram.com/bc_foepenhol/" target="_blank" rel="noopener"><div class="ic" style="background:linear-gradient(45deg,#f9a825,#e1306c,#833ab4)"><svg><use href="#i-ig"/></svg></div><b>Instagram</b><span>@bc_foepenhol</span><em>Volgen →</em></a>
+      <a class="soc-kaart reveal" href="https://www.tiktok.com/@bc_foepenhol" target="_blank" rel="noopener"><div class="ic" style="background:#111;box-shadow:inset 0 0 0 2px #25f4ee,3px 3px 0 #fe2c55"><svg><use href="#i-tt"/></svg></div><b>TikTok</b><span>@bc_foepenhol</span><em>Volgen →</em></a>
+      <a class="soc-kaart reveal" href="https://www.youtube.com/@BCFoepenhol" target="_blank" rel="noopener"><div class="ic" style="background:#ff0000"><svg><use href="#i-yt"/></svg></div><b>YouTube</b><span>Optochtvideo's</span><em>Abonneren →</em></a>
+      <a class="soc-kaart reveal" href="https://open.spotify.com/artist/4DUotSCOCl9fxWmceKLIxj" target="_blank" rel="noopener"><div class="ic" style="background:#1db954"><svg><use href="#i-sp"/></svg></div><b>Spotify</b><span>Onze carnavalsmuziek</span><em>Luisteren →</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSOREN -->
+<section class="sponsors" id="sponsoren">
+  <div class="wrap">
+    <div class="kop reveal">
+      <div class="kicker">Bedankt!</div>
+      <h2 class="title">Onze <span class="o">sponsoren</span></h2>
+      <p class="lead">Zonder hen geen wagen. Dank aan alle bedrijven die B.C. Foepenhol steunen.</p>
+    </div>
+    <div class="logo-grid reveal">
+      <div class="donker"><img src="img/s1.webp" alt="Sponsor Smit" loading="lazy"></div>
+      <div><img src="img/s2.webp" alt="Sponsor Brans Auto's" loading="lazy"></div>
+      <div><img src="img/s3.webp" alt="Sponsor RWL loonwerk en transport" loading="lazy"></div>
+      <div><img src="img/s4.webp" alt="Sponsor Wijtra" loading="lazy"></div>
+      <div><img src="img/s5.webp" alt="Sponsor Jos van Dijk" loading="lazy"></div>
+      <div><img src="img/s6.webp" alt="Sponsor WDR Bouw" loading="lazy"></div>
+      <div class="donker"><img src="img/s7.webp" alt="Sponsor Super Hair" loading="lazy"></div>
+      <div><img src="img/s8.webp" alt="Sponsor Jansen Machinehandel" loading="lazy"></div>
+      <div><img src="img/s9.webp" alt="Sponsor Marijnissen Infra" loading="lazy"></div>
+      <div class="donker"><img src="img/s10.webp" alt="Sponsor Baracuda Bar" loading="lazy"></div>
+      <div><img src="img/s11.webp" alt="Sponsor Bouwbedrijf G. Broos" loading="lazy"></div>
+      <div class="donker"><img src="img/s12.webp" alt="Sponsor W. Bakx" loading="lazy"></div>
+      <div><img src="img/s13.webp" alt="Sponsor Vervaart metselwerken" loading="lazy"></div>
+      <div><img src="img/s14.jpg" alt="Sponsor MK Installatie" loading="lazy"></div>
+      <div style="background:#1f3d2c"><img src="img/s15.webp" alt="Sponsor Camperplaats de Rucphense Weide" loading="lazy"></div>
+    </div>
+    <div class="word-sponsor reveal">
+      <div>
+        <div class="hash">#PulseOfTheFuture</div>
+        <h3>Beleef de bouwervaring</h3>
+        <p>Doe mee en help ons voortbestaan! Word sponsor van B.C. Foepenhol.</p>
+      </div>
+      <a class="btn btn-o" href="#contact">Sponsor worden</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="kicker">Contact</div>
+      <h2 class="title">Neem <span class="o">contact</span> op</h2>
+      <p class="lead">Neem contact met ons op over alles wat met ons te maken heeft. We doen ons best om zo snel mogelijk bij je terug te komen.</p>
+      <div class="info-blok"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-mail"/></svg></div><div><small>E-mail</small><a href="mailto:Foepenhol1@gmail.com">Foepenhol1@gmail.com</a></div></div>
+      <div class="info-blok"><div class="ic"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></div><div><small>Locatie bouwschuur</small><b>Oude Antwerpsepostbaan<br>Bosschenhoofd, Nederland</b></div></div>
+      <div class="kaart"><iframe loading="lazy" title="Kaart bouwschuur" src="https://maps.google.com/maps?q=Oude%20Antwerpsepostbaan%2C%20Bosschenhoofd&z=14&output=embed"></iframe></div>
+    </div>
+    <form class="reveal" id="form">
+      <h3>Stuur ons een bericht</h3>
+      <label><span>Naam <i>*</i></span><input name="naam" required></label>
+      <label><span>Telefoonnummer</span><input name="tel" type="tel"></label>
+      <label><span>E-mail <i>*</i></span><input name="email" type="email" required></label>
+      <label><span>Bedrijf</span><input name="bedrijf"></label>
+      <label class="vol"><span>Onderwerp <i>*</i></span><input name="onderwerp" required></label>
+      <label class="vol"><span>Vraag <i>*</i></span><textarea name="vraag" required></textarea></label>
+      <button class="btn btn-o" type="submit">Versturen</button>
+      <p class="noot">Je eigen mailprogramma opent met het bericht klaar om te versturen.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="img/mascotte.webp" alt="B.C. Foepenhol">
+        <p>Carnavalsbouwclub uit Bosschenhoofd. Sinds 1991 bouwen we op het motto van Smoorfrêterslaand.</p>
+        <div class="soc">
+          <a href="https://www.facebook.com/profile.php?id=61557776311903&sk=photos" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/bc_foepenhol/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://www.tiktok.com/@bc_foepenhol" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+          <a href="https://www.youtube.com/@BCFoepenhol" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+          <a href="https://open.spotify.com/artist/4DUotSCOCl9fxWmceKLIxj" target="_blank" rel="noopener" aria-label="Spotify"><svg><use href="#i-sp"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Adres bouwschuur</h4>
+        <p>Oude Antwerpsepostbaan<br>Bosschenhoofd<br>Nederland</p>
+        <h4 style="margin-top:18px">Contact</h4>
+        <p><a href="mailto:Foepenhol1@gmail.com" style="text-decoration:none">Foepenhol1@gmail.com</a></p>
+      </div>
+      <div>
+        <h4>Snel naar</h4>
+        <ul>
+          <li><a href="#aftermovie">Aftermovie</a></li>
+          <li><a href="#wagens">Ontwerpen</a></li>
+          <li><a href="#fotos">Foto's</a></li>
+          <li><a href="#over-ons">Over ons</a></li>
+          <li><a href="#sponsoren">Sponsoren</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>Copyright © B.C. Foepenhol</span><span>Alaaf! 🎭</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb">
+  <button class="x" aria-label="Sluiten">✕</button>
+  <button class="vorige" aria-label="Vorige">‹</button>
+  <div id="lb-inhoud"></div>
+  <button class="volgende" aria-label="Volgende">›</button>
+</div>
+
+<script>
+/* In een ingesloten (gedeelde) weergave mogen YouTube en Google Maps niet in de pagina: dan worden het links. */
+const DEEL = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+/* ---------- Gegevens ---------- */
+const WAGENS = [
+  {jaar:"2025/2026", thema:"We klappe d'rop", tekst:"Met onze snoepfabriek die op klappen staat.", jury:2, publiek:null, fotos:["o1.jpg","o2.webp"], yt:"Q_r0c9X8k9A"},
+  {jaar:"2024/2025", thema:"De nomaden trekken de wereld rond op een kameel z'n kont", tekst:"", jury:1, publiek:1, fotos:["o3.webp","o4.webp"], yt:"qYh60Wivdgs"},
+  {jaar:"2023/2024", thema:"Smoorfrêterslaand houd ons warm", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met bekende dingen uit Smoorfrêterslaand zoals het vliegveld en de Midzomerfeesten.", jury:3, publiek:1, fotos:["o5.webp","o6.webp"], yt:"R8hH1Ux24i8"},
+  {jaar:"2022/2023", thema:"Nix is er te zot mee: de maffia", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met als thema Maffia.", jury:1, publiek:1, fotos:["o7.webp","o8.webp"], yt:"Plc8pItvsMM"},
+  {jaar:"2019/2020", thema:"Jin en al leut, de kermis is waar het gebeurt", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand: als een grote kermiswagen trokken wij door Smoorfrêterslaand.", jury:2, publiek:null, fotos:["o9.webp","o10.webp"], yt:"eqb0JDvdRRw"},
+  {jaar:"2018/2019", thema:"Ouw 't goande", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een bulldozer voorop, gevolgd door een trekker met daarna een huiskraan.", jury:3, publiek:null, fotos:["o11.webp","o12.jpg","o13.webp"], yt:null},
+  {jaar:"2017/2018", thema:"Un gouw fjist", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een trein die een wagon trekt met onze mascotte er bovenop.", jury:1, publiek:1, fotos:["o14.webp"], yt:"1kHDdwcD6bc"},
+  {jaar:"2016/2017", thema:"Doe du wir mee", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een schaftkeet met mensen die bezig zijn met werkzaamheden.", jury:null, publiek:null, fotos:["o15.webp","o16.webp"], yt:"lZIvqas0cE8"},
+  {jaar:"2015/2016", thema:"Oe lap tet tum", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand. Dit was het eerste jaar dat de jeugd het overnam van de ouderen.", jury:null, publiek:null, fotos:["o17.webp","o18.webp"], yt:"lIzS-14I4sk"},
+  {jaar:"2014/2015", thema:"'t Is ne puzzel", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met een wagen die volledig in het teken stond van puzzels.", jury:null, publiek:null, fotos:["o19.webp","o20.webp"], yt:"sVkipQ3BeyE"},
+];
+const FOTOS = ["g12","g13","g14","g15","g16","g17","g18","g19","g20","g21","g22","g23","g1","g2","g3","g4","g5","g6","g7","g9","g10","g11"]
+  .map(n => "img/" + n + (n==="g13" ? ".jpg" : ".webp"));
+
+/* ---------- Header ---------- */
+const header = document.querySelector("header");
+const scrol = () => header.classList.toggle("vast", scrollY > 40);
+addEventListener("scroll", scrol); scrol();
+document.querySelector(".burger").onclick = () => document.body.classList.toggle("menu-open");
+document.querySelectorAll(".menu a").forEach(a => a.onclick = () => document.body.classList.remove("menu-open"));
+
+/* ---------- Hero slideshow ---------- */
+const slides = [...document.querySelectorAll(".slides img")];
+const dots = document.querySelector(".dots");
+let s = 0, timer;
+slides.forEach((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label","Foto "+(i+1)); b.onclick = () => toon(i); dots.append(b); });
+function toon(i){ slides[s].classList.remove("aan"); dots.children[s].classList.remove("aan"); s = (i + slides.length) % slides.length; slides[s].classList.add("aan"); dots.children[s].classList.add("aan"); clearInterval(timer); timer = setInterval(() => toon(s+1), 6000); }
+toon(0);
+
+/* ---------- Lightbox ---------- */
+const lb = document.getElementById("lb"), lbIn = document.getElementById("lb-inhoud");
+let lijst = [], li = 0;
+function openFoto(arr, i){ lijst = arr; li = i; lb.classList.remove("video-modus"); toonFoto(); lb.classList.add("open"); }
+function toonFoto(){ lbIn.innerHTML = `<img src="${lijst[li]}" alt="">`; }
+function openVideo(id){ lb.classList.add("video-modus","open"); lbIn.innerHTML = `<div class="vid"><div id="lb-speler"></div></div>`; maakSpeler("lb-speler", id); }
+function sluit(){ lb.classList.remove("open"); lbIn.innerHTML = ""; }
+lb.querySelector(".x").onclick = sluit;
+lb.onclick = e => { if (e.target === lb) sluit(); };
+lb.querySelector(".vorige").onclick = () => { li = (li - 1 + lijst.length) % lijst.length; toonFoto(); };
+lb.querySelector(".volgende").onclick = () => { li = (li + 1) % lijst.length; toonFoto(); };
+addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") sluit();
+  if (lb.classList.contains("video-modus")) return;
+  if (e.key === "ArrowLeft") lb.querySelector(".vorige").click();
+  if (e.key === "ArrowRight") lb.querySelector(".volgende").click();
+});
+
+/* ---------- Ondertiteling uit ---------- */
+/* YouTube-speler zonder ondertiteling */
+let ytKlaar = null;
+function laadYT(){
+  if (!ytKlaar) ytKlaar = new Promise(r => {
+    window.onYouTubeIframeAPIReady = r;
+    const t = document.createElement("script"); t.src = "https://www.youtube.com/iframe_api"; document.head.append(t);
+  });
+  return ytKlaar;
+}
+function ccUit(p){ try { p.unloadModule("captions"); p.unloadModule("cc"); } catch(e){} }
+async function maakSpeler(elId, id){
+  await laadYT();
+  window.spelers = window.spelers || [];
+  const p = new YT.Player(elId, {
+    host: "https://www.youtube-nocookie.com", videoId: id, width: "100%", height: "100%",
+    playerVars: { autoplay: 1, rel: 0, cc_load_policy: 0, iv_load_policy: 3, hl: "nl", playsinline: 1 },
+    events: {
+      onReady: e => { ccUit(e.target); e.target.playVideo(); },
+      onStateChange: e => { if (e.data === 1) { ccUit(e.target); setTimeout(() => ccUit(e.target), 1000); } }
+    }
+  });
+  window.spelers.push(p);
+  return p;
+}
+
+/* ---------- Aftermovie ---------- */
+const am = document.getElementById("aftermovie-video");
+if (DEEL) {
+  am.insertAdjacentHTML("beforeend", `<a href="https://youtu.be/${am.dataset.yt}" target="_blank" rel="noopener" aria-label="Bekijk de aftermovie op YouTube" style="position:absolute;inset:0;z-index:6"></a>`);
+  am.querySelector(".label").textContent = "Aftermovie 2025/2026 · bekijk op YouTube";
+  const k = document.querySelector(".kaart");
+  k.innerHTML = `<a href="https://maps.google.com/?q=Oude%20Antwerpsepostbaan%2C%20Bosschenhoofd" target="_blank" rel="noopener" style="display:grid;place-items:center;height:100%;background:var(--zwart-3);font-weight:800;color:var(--oranje);text-decoration:none">📍 Open de bouwschuur in Google Maps</a>`;
+} else am.onclick = () => { am.classList.add("speelt"); am.innerHTML = `<div id="am-speler"></div>`; maakSpeler("am-speler", am.dataset.yt); am.onclick = null; };
+
+/* ---------- Wagens ---------- */
+const jaren = document.getElementById("jaren"), wagenEl = document.getElementById("wagen");
+let w = 0;
+const medal = p => p ? `<span class="medal p${p<=3?p:0}">${p}e</span>` : `<span class="medal p0">–</span>`;
+const plaats = p => p ? `${p}e plaats` : "–";
+WAGENS.forEach((x, i) => { const b = document.createElement("button"); b.textContent = x.jaar.replace("/20","/"); b.onclick = () => toonWagen(i); jaren.append(b); });
+function toonWagen(i){
+  w = (i + WAGENS.length) % WAGENS.length; const x = WAGENS[w];
+  [...jaren.children].forEach((b, j) => b.classList.toggle("aan", j === w));
+  const fotos = x.fotos.map(f => "img/" + f);
+  wagenEl.innerHTML = `<div class="wagen">
+    <div class="wagen-fotos ${fotos.length===1?"een":""}">
+      ${fotos.map((f, k) => `<img class="f${k+1}" src="${f}" alt="Wagen ${x.jaar}" data-k="${k}">`).join("")}
+      ${fotos.length>1?'<span class="tekening-tag">Tekening → wagen</span>':''}
+    </div>
+    <div>
+      <div class="jaar">${x.jaar}</div>
+      <h3>“${x.thema}”</h3>
+      ${x.tekst?`<p>${x.tekst}</p>`:""}
+      <div class="uitslag">
+        <div class="prijs">${medal(x.jury)}<div><small>Uitslag jury</small><b>${plaats(x.jury)}</b></div></div>
+        <div class="prijs">${medal(x.publiek)}<div><small>Publieksprijs</small><b>${plaats(x.publiek)}</b></div></div>
+      </div>
+      ${x.yt?(DEEL?`<a class="btn btn-o" href="https://youtu.be/${x.yt}" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de optocht-video op YouTube</a>`:`<button class="btn btn-o" data-yt="${x.yt}"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de optocht-video</button>`):""}
+    </div></div>`;
+  wagenEl.querySelectorAll(".wagen-fotos img").forEach(img => img.onclick = () => openFoto(fotos, +img.dataset.k));
+  const vb = wagenEl.querySelector("[data-yt]"); if (vb) vb.onclick = () => openVideo(vb.dataset.yt);
+}
+document.getElementById("w-vorige").onclick = () => toonWagen(w - 1);
+document.getElementById("w-volgende").onclick = () => toonWagen(w + 1);
+toonWagen(0);
+
+/* ---------- Foto's ---------- */
+const grid = document.getElementById("grid");
+FOTOS.forEach((f, i) => {
+  const fig = document.createElement("figure");
+  if (i >= 12) fig.className = "verborgen";
+  fig.innerHTML = `<img src="${f}" alt="Foto ${i+1} van B.C. Foepenhol" loading="lazy">`;
+  fig.onclick = () => openFoto(FOTOS, i);
+  grid.append(fig);
+});
+document.getElementById("meer-fotos").onclick = e => { grid.querySelectorAll(".verborgen").forEach(f => f.classList.remove("verborgen")); e.target.remove(); };
+
+/* ---------- Contactformulier (opent mailprogramma) ---------- */
+document.getElementById("form").onsubmit = e => {
+  e.preventDefault(); const d = new FormData(e.target);
+  const body = `Naam: ${d.get("naam")}\nTelefoon: ${d.get("tel")}\nE-mail: ${d.get("email")}\nBedrijf: ${d.get("bedrijf")}\n\n${d.get("vraag")}`;
+  location.href = `mailto:Foepenhol1@gmail.com?subject=${encodeURIComponent(d.get("onderwerp"))}&body=${encodeURIComponent(body)}`;
+};
+
+/* ---------- Animatie bij scrollen ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("zicht"); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
