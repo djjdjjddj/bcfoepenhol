@@ -790,11 +790,14 @@ const ARCHIEF = [
 ];
 const archGrid = document.getElementById("archief-grid");
 ARCHIEF.forEach(([imgs, jaar, titel]) => {
-  const src = imgs.map(n => "img/" + n + ".webp");
-  const fig = document.createElement("figure");
-  fig.innerHTML = `<img src="${src[0]}" alt="Tekening ${titel} (${jaar})" loading="lazy">${src.length>1?`<span class="meer-tag">+${src.length-1} close-up${src.length>2?"s":""}</span>`:""}<figcaption><b>${jaar}</b>${titel}</figcaption>`;
-  fig.onclick = () => openFoto(src, 0);
-  archGrid.append(fig);
+  const src = imgs.map(n => "img/" + n + ".webp?v=3");
+  src.forEach((u, k) => {
+    const fig = document.createElement("figure");
+    if (k) fig.className = "closeup";
+    fig.innerHTML = `<img src="${u}" alt="${k ? "Close-up van" : "Tekening"} ${titel} (${jaar})" loading="lazy"><figcaption><b>${jaar}${k ? " · close-up" : ""}</b>${titel}</figcaption>`;
+    fig.onclick = () => openFoto(src, k);
+    archGrid.append(fig);
+  });
 });
 
 /* ---------- Contactformulier (opent mailprogramma) ---------- */
