@@ -340,6 +340,16 @@ footer{background:#070707;padding:60px 0 30px}
   .archief-grid{grid-template-columns:1fr 1fr;gap:10px}
   .archief figure figcaption{font-size:.72rem;padding:20px 8px 7px;line-height:1.25}
   .archief figure figcaption b{font-size:.62rem;letter-spacing:1px}
+  .uitslag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .prijs{padding:10px;gap:8px;align-items:flex-start}
+  .prijs .medal{width:32px;height:32px;font-size:.75rem;flex:none}
+  .prijs small{font-size:.58rem;letter-spacing:1px}
+  .prijs b{font-size:.88rem}
+  .prijs em{font-size:.68rem}
+  .plek{margin-bottom:8px;font-size:.72rem}
+  .wagen .lang{display:none}
+  .wagen .btn{padding:12px 16px;font-size:.88rem}
+  .wagen-knoppen{display:inline-block;margin:0 0 0 6px;vertical-align:top}
   .foot ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
   .slides img[src="img/slide-auto.webp"]{object-position:85% 50%}
 }
@@ -782,8 +792,8 @@ function toonWagen(i){
         <div class="prijs">${medal(x.jury)}<div><small>Uitslag jury</small><b>${plaats(x.jury)}</b></div></div>
         <div class="prijs">${medal(x.publiek)}<div><small>Publieksprijs</small><b>${plaats(x.publiek)}</b></div></div>
       </div>`}
-      ${x.yt?(DEEL?`<a class="btn btn-o" href="https://youtu.be/${x.yt}" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de optocht-video op YouTube</a>`:`<button class="btn btn-o" data-yt="${x.yt}"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de optocht-video</button>`):""}
-      ${x.am?`<div class="wagen-knoppen">`+(DEEL?`<a class="btn btn-g" href="https://youtu.be/${x.am}" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de aftermovie op YouTube</a>`:`<button class="btn btn-g" data-am="${x.am}"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de aftermovie</button>`)+`</div>`:""}
+      ${x.yt?(DEEL?`<a class="btn btn-o" href="https://youtu.be/${x.yt}" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de optocht-video op YouTube</a>`:`<button class="btn btn-o" data-yt="${x.yt}"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> <span><span class="lang">Bekijk de </span>optocht-video</span></button>`):""}
+      ${x.am?`<div class="wagen-knoppen">`+(DEEL?`<a class="btn btn-g" href="https://youtu.be/${x.am}" target="_blank" rel="noopener"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> Bekijk de aftermovie op YouTube</a>`:`<button class="btn btn-g" data-am="${x.am}"><svg width="16" height="16" fill="currentColor"><use href="#i-play"/></svg> <span><span class="lang">Bekijk de </span>aftermovie</span></button>`)+`</div>`:""}
     </div></div>`;
   wagenEl.querySelectorAll(".wagen-fotos img").forEach(img => img.onclick = () => openFoto(fotos, +img.dataset.k));
   const vb = wagenEl.querySelector("[data-yt]"); if (vb) vb.onclick = () => openVideo(vb.dataset.yt);
