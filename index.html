@@ -155,11 +155,9 @@ header.vast .merk img{height:44px}
 .medal.p0{background:var(--zwart);color:var(--grijs);border:2px solid rgba(255,255,255,.15)}
 .prijs small{display:block;color:var(--grijs);font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
 .prijs b{font-size:1rem}
-.optochten{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:28px}
-.optocht{background:var(--zwart-3);border-radius:14px;padding:16px 18px;border:1px solid rgba(255,255,255,.07)}
-.optocht small{display:block;color:var(--grijs);font-size:.72rem;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:10px}
-.optocht ol{list-style:none;display:grid;gap:8px}
-.optocht li,.optocht .publiek{display:flex;align-items:center;gap:10px;font-weight:600}
+.plek{color:var(--oranje);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.plek ~ .uitslag{margin-bottom:20px}
+.prijs em{display:block;font-style:normal;color:var(--grijs);font-size:.78rem;margin-top:2px}
 .optocht .medal{width:32px;height:32px;font-size:.8rem;flex:none}
 .optocht li.wij{color:var(--oranje);font-weight:800}
 .optocht .publiek{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.12)}
@@ -557,8 +555,8 @@ const DEEL = (() => { try { return window.top !== window.self; } catch (e) { ret
 /* ---------- Gegevens ---------- */
 const WAGENS = [
   {jaar:"2025/2026", thema:"We klappe d'rop", tekst:"Met onze snoepfabriek die op klappen staat.", jury:2, publiek:1, optochten:[
-    {plaats:"Bosschenhoofd", podium:["Zandkleppers","B.C. Foepenhol"], publiek:1},
-    {plaats:"Rucphen", podium:["Hik","B.C. Foepenhol","Zandkleppers"]}
+    {plaats:"Bosschenhoofd", jury:2, publiek:1, anderen:"1e Zandkleppers"},
+    {plaats:"Rucphen", jury:2, anderen:"1e Hik · 3e Zandkleppers"}
   ], fotos:["o1.jpg","o2.webp"], yt:"Q_r0c9X8k9A"},
   {jaar:"2024/2025", thema:"De nomaden trekken de wereld rond op een kameel z'n kont", tekst:"", jury:1, publiek:1, fotos:["o3.webp","o4.webp"], yt:"qYh60Wivdgs"},
   {jaar:"2023/2024", thema:"Smoorfrêterslaand houd ons warm", tekst:"Dit jaar gingen wij met onze carnavalswagen op pad in Smoorfrêterslaand met bekende dingen uit Smoorfrêterslaand zoals het vliegveld en de Midzomerfeesten.", jury:3, publiek:1, fotos:["o5.webp","o6.webp"], yt:"R8hH1Ux24i8"},
@@ -661,11 +659,12 @@ function toonWagen(i){
       <div class="jaar">${x.jaar}</div>
       <h3>“${x.thema}”</h3>
       ${x.tekst?`<p>${x.tekst}</p>`:""}
-      ${x.optochten ? `<div class="optochten">${x.optochten.map(o => `
-        <div class="optocht"><small>Uitslag jury ${o.plaats}</small>
-          <ol>${o.podium.map((naam, k) => `<li class="${naam==="B.C. Foepenhol"?"wij":""}">${medal(k+1)}<span>${naam}</span></li>`).join("")}</ol>
-          ${o.publiek ? `<div class="publiek">${medal(o.publiek)}<span>Publieksprijs: <b>${plaats(o.publiek)}</b></span></div>` : ""}
-        </div>`).join("")}</div>` : `
+      ${x.optochten ? x.optochten.map(o => `
+      <div class="plek">Optocht ${o.plaats}</div>
+      <div class="uitslag">
+        <div class="prijs">${medal(o.jury)}<div><small>Uitslag jury</small><b>${plaats(o.jury)}</b>${o.anderen?`<em>${o.anderen}</em>`:""}</div></div>
+        ${o.publiek?`<div class="prijs">${medal(o.publiek)}<div><small>Publieksprijs</small><b>${plaats(o.publiek)}</b></div></div>`:""}
+      </div>`).join("") : `
       <div class="uitslag">
         <div class="prijs">${medal(x.jury)}<div><small>Uitslag jury</small><b>${plaats(x.jury)}</b></div></div>
         <div class="prijs">${medal(x.publiek)}<div><small>Publieksprijs</small><b>${plaats(x.publiek)}</b></div></div>
