@@ -202,7 +202,7 @@ header.vast .merk img{height:44px}
 .archief-grid figure::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 0 var(--oranje);transition:box-shadow .3s}
 .archief-grid figure:hover::after{box-shadow:inset 0 0 0 4px var(--oranje)}
 @media(max-width:900px){.archief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.archief-grid{grid-template-columns:1fr}}
+
 .lightbox.enkel .vorige,.lightbox.enkel .volgende,#lb.enkel .vorige,#lb.enkel .volgende{display:none}
 .meer-tag{position:absolute;z-index:2;top:10px;right:10px;background:var(--zwart);color:var(--oranje);font-weight:800;font-size:.75rem;padding:5px 10px;border-radius:999px}
 .archief figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-weight:700;font-size:.92rem;line-height:1.3;pointer-events:none}
@@ -330,6 +330,18 @@ footer{background:#070707;padding:60px 0 30px}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
 .reveal.zicht{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ---------- Telefoon-verbeteringen ---------- */
+@media(max-width:700px){
+  .tijdlijn{display:grid;grid-template-columns:1fr 1fr;gap:26px 14px;border-top:0;padding-top:0}
+  .tijdlijn div{border-top:2px dashed rgba(255,122,0,.4);padding-top:20px}
+  .tijdlijn div::before{top:-8px}
+  .tijdlijn span{padding-right:0}
+  .archief-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .archief figure figcaption{font-size:.72rem;padding:20px 8px 7px;line-height:1.25}
+  .archief figure figcaption b{font-size:.62rem;letter-spacing:1px}
+  .foot ul{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+}
 </style>
 </head>
 <body>
